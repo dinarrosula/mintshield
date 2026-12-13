@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MintShield — Is this Solana token safe to buy?</title>
+<meta name="description" content="Paste a Solana token address and get a plain-language safety verdict before you swap. Data by CoinGecko, checked on Solana.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🛡️ MintShield</div>
+  <label class="demo-toggle" title="See the app with fictional sample data">
+    <input type="checkbox" id="demoToggle"> Demo mode
+  </label>
+</header>
+
+<div id="demoBanner" class="demo-banner hidden">
+  ⚠️ DEMO MODE — everything below is fictional <strong>sample data</strong>, not real tokens or prices.
+</div>
+
+<main>
+  <section class="hero">
+    <h1>Before you swap,<br>check the token.</h1>
+    <p class="sub">Paste a Solana token address. We check the trading pool and the blockchain itself, then explain the risks in plain words. No wallet needed.</p>
+
+    <form id="checkForm" autocomplete="off">
+      <label class="sr-only" for="tokenInput">Token mint address, name, or symbol</label>
+      <input id="tokenInput" type="text" inputmode="search" spellcheck="false"
+             placeholder="Paste token address, or type a name like BONK">
+      <button type="submit" id="checkBtn">Check safety</button>
+    </form>
+    <div id="searchResults" class="search-results hidden" role="listbox" aria-label="Search results"></div>
+    <p id="formError" class="form-error hidden" role="alert"></p>
+
+    <div class="examples">
+      <span>Try one:</span>
+      <button type="button" class="chip" data-token="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC (stablecoin)</button>
+      <button type="button" class="chip" data-token="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK (meme)</button>
+      <button type="button" class="chip" data-token="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">JUP (Jupiter)</button>
+    </div>
+  </section>
+
+  <section id="result" class="hidden" aria-live="polite"></section>
+
+  <section class="feed">
+    <div class="feed-head">
+      <h2>New &amp; trending on Solana</h2>
+      <span class="attribution">Data by CoinGecko</span>
+    </div>
+    <p class="feed-sub">Tap any token to run the safety check before you even think about buying.</p>
+    <div id="feedWarning" class="feed-warning hidden"></div>
+    <h3>🔥 Trending pools</h3>
+    <div id="trendingList" class="pool-list"><p class="muted">Loading…</p></div>
+    <h3>🆕 Just launched</h3>
+    <div id="freshList" class="pool-list"><p class="muted">Loading…</p></div>
+  </section>
+
+  <section class="how">
+    <h2>What we check</h2>
+    <ul>
+      <li><strong>Money in the pool</strong> — can you actually sell later?</li>
+      <li><strong>Age</strong> — brand-new tokens are the riskiest.</li>
+      <li><strong>Print &amp; freeze powers</strong> — can the creator make more coins, or lock yours? Read straight from Solana.</li>
+      <li><strong>Who owns it</strong> — if one wallet holds most coins, it can crash the price.</li>
+      <li><strong>Trading health</strong> — volume, price swings, and value vs real money backing it.</li>
+    </ul>
+    <p class="muted">MintShield is an educational safety check, not financial advice. A “Safe” verdict never guarantees profit.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Market &amp; pool data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> · On-chain checks via Solana mainnet · Built for the Long Tail hackathon (Consumer Apps)</p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
